@@ -1,0 +1,199 @@
+/* Modern, clean Variables for color system */
+:root {
+    --primary-color: #5c6bc0;
+    --primary-hover: #3f51b5;
+    --bg-color: #f0f2f5;
+    --card-bg: #ffffff;
+    --text-color: #333333;
+    --text-muted: #888888;
+    --border-color: #e0e0e0;
+    --success-color: #4caf50;
+    --success-hover: #43a047;
+    --danger-color: #ef5350;
+    --danger-hover: #e53935;
+}
+
+/* Base styles Reset for consistency across browsers */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    padding: 3rem 1rem;
+    min-height: 100vh;
+}
+
+/* Container for the application widget */
+.container {
+    background-color: var(--card-bg);
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    width: 100%;
+    max-width: 500px;
+    padding: 2.5rem 2rem;
+}
+
+/* Header style for clean presentation */
+header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+h1 {
+    font-size: 2rem;
+    color: var(--primary-color);
+    font-weight: 700;
+}
+
+/* Add task input and button positioning */
+.add-task-container {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 2rem;
+}
+
+#taskInput {
+    flex: 1;
+    padding: 0.9rem;
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+#taskInput:focus {
+    border-color: var(--primary-color);
+}
+
+#addButton {
+    padding: 0 1.5rem;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.1s;
+}
+
+#addButton:hover {
+    background-color: var(--primary-hover);
+}
+
+#addButton:active {
+    transform: scale(0.98);
+}
+
+/* Task list basic layout reset */
+#taskList {
+    list-style-type: none;
+}
+
+/* Individual Task Items dynamically created with Javascript */
+.task-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1.2rem;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    margin-bottom: 0.8rem;
+    background-color: #fafafa;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.3s;
+}
+
+/* Hover effects for interactive premium appearance */
+.task-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+/* Conditional Styling -> When task is populated with 'completed' class */
+.task-item.completed {
+    opacity: 0.7;
+    background-color: #f9f9f9;
+}
+
+.task-item.completed .task-text {
+    text-decoration: line-through;
+    color: var(--text-muted);
+}
+
+.task-content {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex: 1;
+    word-break: break-all;
+    padding-right: 15px;
+}
+
+.task-text {
+    font-size: 1.05rem;
+    transition: color 0.3s ease;
+}
+
+.task-actions {
+    display: flex;
+    gap: 8px;
+}
+
+/* Dynamic Buttons */
+.btn-complete, .btn-delete {
+    padding: 0.5rem 0.9rem;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: white;
+    transition: background-color 0.2s ease;
+}
+
+.btn-complete {
+    background-color: var(--success-color);
+}
+
+.btn-complete:hover {
+    background-color: var(--success-hover);
+}
+
+.btn-delete {
+    background-color: var(--danger-color);
+}
+
+.btn-delete:hover {
+    background-color: var(--danger-hover);
+}
+
+/* Mobile Friendly responsiveness */
+@media (max-width: 480px) {
+    .container {
+        padding: 1.5rem 1rem;
+    }
+    
+    .task-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+    
+    .task-actions {
+        width: 100%;
+        justify-content: space-between;
+    }
+    
+    .btn-complete, .btn-delete {
+        flex: 1;
+        text-align: center;
+    }
+}

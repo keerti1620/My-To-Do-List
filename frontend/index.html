@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My To-Do List</title>
+    <!-- Linking our external custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header>
+            <h1>My To-Do List</h1>
+        </header>
+
+        <!-- Main Workspace -->
+        <main>
+            <!-- Input field to add tasks dynamically -->
+            <div class="add-task-container">
+                <input type="text" id="taskInput" placeholder="Enter a new task...">
+                <button id="addButton">Add Task</button>
+            </div>
+
+            <!-- Task list display container where Javascript will append tasks -->
+            <ul id="taskList">
+                <!-- Tasks will be dynamically inserted here using JavaScript (DOM manipulation) -->
+            </ul>
+        </main>
+    </div>
+
+    <!-- Linking our external custom Javascript at the bottom to ensure DOM loads first -->
+    <script src="script.js"></script>
+</body>
+
+</html>
